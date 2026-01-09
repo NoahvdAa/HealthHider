@@ -3,7 +3,7 @@ package me.noahvdaa.healthhider;
 import io.papermc.paper.network.ChannelInitializeListenerHolder;
 import net.kyori.adventure.key.Key;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import org.bstats.bukkit.Metrics;
@@ -50,7 +50,7 @@ public final class HealthHider extends JavaPlugin {
 
         Set<EntityType<?>> entities = new HashSet<>();
         for (String entityName : config.getStringList("entities")) {
-            ResourceLocation key = ResourceLocation.tryParse(entityName);
+            Identifier key = Identifier.tryParse(entityName);
             if (key == null) {
                 this.getLogger().warning("Invalid resource key '" + entityName + "'");
                 continue;
